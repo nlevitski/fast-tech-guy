@@ -1,0 +1,38 @@
+---
+import { ArrowRight, BookOpen } from "lucide-astro";
+import { getPublishedPosts } from "../../lib/blog";
+import ArticleCard from "../blog/ArticleCard.astro";
+
+const posts = (await getPublishedPosts()).slice(0, 2);
+---
+
+<section id="latest-articles" class="bg-secondary/55 py-20 lg:py-28" aria-labelledby="latest-articles-heading">
+  <div class="container">
+    <div class="grid gap-10 lg:grid-cols-[minmax(0,0.75fr)_minmax(0,1.5fr)] lg:gap-20">
+      <div>
+        <BookOpen class="h-8 w-8 text-primary" aria-hidden="true" />
+        <h2 id="latest-articles-heading" class="mt-5 text-[clamp(2rem,5vw,3rem)] font-bold leading-tight tracking-[-0.03em] text-foreground">
+          Последние статьи
+        </h2>
+        <p class="mt-4 max-w-md text-lg leading-8 text-muted-foreground">
+          Практические заметки мастера о ремонте, настройке и бережном обращении с техникой.
+        </p>
+        <a href="/blog/" class="mt-7 inline-flex min-h-11 items-center gap-2 font-bold text-primary">
+          Все статьи
+          <ArrowRight class="h-4 w-4" aria-hidden="true" />
+        </a>
+      </div>
+
+      <div class="divide-y divide-border border-y border-border">
+        {posts.length > 0 ? (
+          posts.map((post) => <ArticleCard post={post} headingLevel="h3" />)
+        ) : (
+          <div class="py-10">
+            <h3 class="text-xl font-bold text-foreground">Статьи готовятся к публикации</h3>
+            <p class="mt-2 text-muted-foreground">Скоро здесь появятся новые заметки о ремонте и обслуживании техники.</p>
+          </div>
+        )}
+      </div>
+    </div>
+  </div>
+</section>

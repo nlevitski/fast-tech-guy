@@ -1,0 +1,30 @@
+---
+import { BadgeCheck, Clock, Receipt, ShieldCheck } from "lucide-astro";
+
+const items = [
+  { icon: ShieldCheck, title: "Гарантия на работы", description: "Предоставляем гарантию на все выполненные работы и установленные комплектующие." },
+  { icon: Receipt, title: "Чек и документы", description: "Каждый заказ оформляется с чеком — официально и прозрачно." },
+  { icon: BadgeCheck, title: "Честные цены", description: "Никаких скрытых платежей. Стоимость согласовываем до начала работ." },
+  { icon: Clock, title: "Соблюдение сроков", description: "Чётко соблюдаем оговорённые сроки выполнения ремонта." },
+];
+---
+
+<section id="guarantees" class="bg-background py-20 lg:py-28">
+  <div class="container">
+    <div class="mx-auto max-w-2xl text-center">
+      <h2 class="text-[clamp(2rem,5vw,3rem)] font-bold leading-tight tracking-[-0.03em] text-foreground">Почему мне доверяют</h2>
+      <p class="mt-4 text-lg text-muted-foreground">Работаю прозрачно и отвечаю за результат</p>
+    </div>
+    <div class="mt-14 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+      {items.map(({ icon: Icon, title, description }) => (
+        <article class="text-center">
+          <span class="mx-auto mb-4 inline-flex h-14 w-14 items-center justify-center rounded-full bg-success/10 text-success">
+            <Icon class="h-7 w-7" aria-hidden="true" />
+          </span>
+          <h3 class="text-lg font-bold text-foreground">{title}</h3>
+          <p class="mt-2 text-sm leading-6 text-muted-foreground">{description}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

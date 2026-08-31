@@ -1,0 +1,21 @@
+---
+import { CalendarDays, UserRound } from "lucide-astro";
+import { formatPostDate, type BlogPost } from "../../lib/blog";
+
+interface Props {
+  post: BlogPost;
+}
+
+const { post } = Astro.props;
+---
+
+<div class="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-muted-foreground">
+  <time datetime={post.data.pubDate.toISOString()} class="flex items-center gap-2">
+    <CalendarDays class="h-4 w-4" aria-hidden="true" />
+    {formatPostDate(post.data.pubDate)}
+  </time>
+  <span class="flex items-center gap-2">
+    <UserRound class="h-4 w-4" aria-hidden="true" />
+    {post.data.author}
+  </span>
+</div>

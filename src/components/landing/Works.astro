@@ -1,0 +1,41 @@
+---
+import { Image } from "astro:assets";
+import work1 from "../../assets/images/work-1.webp";
+import work2 from "../../assets/images/work-2.webp";
+import work3 from "../../assets/images/work-3.webp";
+
+const works = [
+  { src: work1, title: "Ремонт ноутбуков и ПК", description: "Диагностика и обслуживание партии ноутбуков разных моделей" },
+  { src: work2, title: "Настройка ОС", description: "Установка и настройка Windows с переносом данных" },
+  { src: work3, title: "Ремонт периферии", description: "Восстановление работоспособности геймпадов и другой техники" },
+];
+---
+
+<section id="works" class="bg-gradient-subtle py-20 lg:py-28">
+  <div class="container">
+    <div class="mx-auto max-w-2xl text-center">
+      <h2 class="text-[clamp(2rem,5vw,3rem)] font-bold leading-tight tracking-[-0.03em] text-foreground">Мои работы</h2>
+      <p class="mt-4 text-lg text-muted-foreground">Несколько примеров из практики — от мелкого ремонта до крупных заказов</p>
+    </div>
+    <div class="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {works.map(({ src, title, description }) => (
+        <figure class="group overflow-hidden rounded-2xl border border-border bg-card shadow-card transition-transform hover:-translate-y-1">
+          <div class="aspect-[4/3] overflow-hidden">
+            <Image
+              src={src}
+              alt={title}
+              widths={[360, 540, 720, 960]}
+              sizes="(min-width: 1024px) 30vw, (min-width: 640px) 46vw, calc(100vw - 2rem)"
+              loading="lazy"
+              class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+            />
+          </div>
+          <figcaption class="p-5">
+            <h3 class="font-bold text-foreground">{title}</h3>
+            <p class="mt-1 text-sm leading-6 text-muted-foreground">{description}</p>
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+  </div>
+</section>

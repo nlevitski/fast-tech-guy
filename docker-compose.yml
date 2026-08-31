@@ -1,0 +1,18 @@
+services:
+  fast-tech-guy:
+    build:
+      context: .
+    container_name: fast-tech-guy
+    environment:
+      NODE_ENV: production
+      HOST: 0.0.0.0
+      PORT: "3015"
+    ports:
+      - "3015:3015"
+    networks:
+      - lignin
+    restart: unless-stopped
+
+networks:
+  lignin:
+    external: true

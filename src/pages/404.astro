@@ -1,0 +1,31 @@
+---
+import Footer from "../components/layout/Footer.astro";
+import Header from "../components/layout/Header.astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+Astro.response.status = 404;
+---
+
+<BaseLayout
+  title="Страница не найдена | Компьютерщик"
+  description="Страница не найдена. Вернитесь на главную, чтобы посмотреть услуги и контакты мастера."
+  canonicalPath="/404"
+  noindex
+>
+  <div class="flex min-h-screen flex-col bg-gradient-subtle">
+    <Header />
+    <main class="container flex flex-1 items-center justify-center py-20">
+      <div class="max-w-lg text-center">
+        <p class="text-6xl font-bold tracking-[-0.04em] text-primary">404</p>
+        <h1 class="mt-4 text-3xl font-bold tracking-[-0.025em] text-foreground sm:text-4xl">Страница не найдена</h1>
+        <p class="mt-4 text-lg leading-8 text-muted-foreground">
+          Такой страницы нет. Вернитесь на главную, чтобы посмотреть услуги и контакты мастера.
+        </p>
+        <a href="/" class="mt-8 inline-flex min-h-12 items-center rounded-lg bg-primary px-5 py-3 font-bold text-primary-foreground shadow-soft hover:bg-primary/90">
+          На главную
+        </a>
+      </div>
+    </main>
+    <Footer />
+  </div>
+</BaseLayout>

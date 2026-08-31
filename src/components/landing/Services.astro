@@ -1,0 +1,58 @@
+---
+import { HardDriveDownload, Laptop, Printer, Settings2, ShieldAlert, Wrench } from "lucide-astro";
+
+const serviceItems = [
+  {
+    icon: Wrench,
+    title: "Ремонт компьютеров",
+    description: "Диагностика и устранение аппаратных и программных неисправностей стационарных ПК любой сложности.",
+  },
+  {
+    icon: Laptop,
+    title: "Ремонт ноутбуков",
+    description: "Чистка от пыли, замена клавиатур, экранов, аккумуляторов и других компонентов ноутбуков.",
+  },
+  {
+    icon: ShieldAlert,
+    title: "Удаление вирусов",
+    description: "Полная очистка системы от вредоносного ПО, установка защиты и рекомендации по безопасности.",
+  },
+  {
+    icon: HardDriveDownload,
+    title: "Восстановление информации",
+    description: "Извлечение потерянных и повреждённых данных с жёстких дисков, SSD и флэш-носителей.",
+  },
+  {
+    icon: Settings2,
+    title: "Настройка ОС и программ",
+    description: "Установка и настройка Windows, драйверов, офисных программ и необходимого ПО под ваши задачи.",
+  },
+  {
+    icon: Printer,
+    title: "Заправка картриджей",
+    description: "Быстрая и качественная заправка картриджей для лазерных и струйных принтеров.",
+  },
+];
+---
+
+<section id="services" class="bg-background py-20 lg:py-28">
+  <div class="container">
+    <div class="mx-auto max-w-2xl text-center">
+      <h2 class="text-[clamp(2rem,5vw,3rem)] font-bold leading-tight tracking-[-0.03em] text-foreground">Услуги</h2>
+      <p class="mt-4 text-lg text-muted-foreground">
+        Полный спектр услуг для вашей техники — от диагностики до сложного ремонта
+      </p>
+    </div>
+    <div class="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {serviceItems.map(({ icon: Icon, title, description }) => (
+        <article class="group rounded-2xl border border-border bg-card p-7 shadow-card transition-[transform,border-color] hover:-translate-y-1 hover:border-primary/40">
+          <span class="bg-gradient-hero mb-5 inline-flex h-12 w-12 items-center justify-center rounded-xl text-primary-foreground transition-transform group-hover:scale-105">
+            <Icon class="h-6 w-6" aria-hidden="true" />
+          </span>
+          <h3 class="text-xl font-bold text-foreground">{title}</h3>
+          <p class="mt-2 leading-7 text-muted-foreground">{description}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

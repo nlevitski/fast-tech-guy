@@ -1,0 +1,58 @@
+---
+import { Image } from "astro:assets";
+import { Award, Users, Wrench } from "lucide-astro";
+import masterPortrait from "../../assets/images/master-portrait.webp";
+
+const stats = [
+  { icon: Wrench, value: "10+", label: "лет опыта" },
+  { icon: Users, value: "1000+", label: "клиентов" },
+  { icon: Award, value: "100%", label: "гарантия" },
+];
+---
+
+<section id="about" class="bg-background py-20 lg:py-28">
+  <div class="container">
+    <div class="grid items-center gap-14 lg:grid-cols-2 lg:gap-20">
+      <div class="relative mx-auto w-full max-w-md">
+        <div class="bg-gradient-hero absolute inset-2 -z-10 rounded-2xl opacity-20 blur-2xl" aria-hidden="true"></div>
+        <Image
+          src={masterPortrait}
+          alt="Михаил — мастер по ремонту компьютеров"
+          widths={[360, 448, 640, 896]}
+          sizes="(min-width: 1024px) 28rem, calc(100vw - 2rem)"
+          loading="lazy"
+          class="aspect-[3/4] h-auto w-full rounded-2xl object-cover shadow-glow"
+        />
+        <div class="absolute -bottom-5 left-1/2 flex min-h-11 -translate-x-1/2 items-center gap-2 whitespace-nowrap rounded-full border border-border bg-card px-5 py-2 shadow-card">
+          <span class="h-2 w-2 animate-pulse rounded-full bg-success" aria-hidden="true"></span>
+          <span class="text-sm font-semibold text-foreground">На связи</span>
+        </div>
+      </div>
+
+      <div>
+        <p class="mb-4 inline-flex rounded-full border border-primary/20 bg-primary/5 px-4 py-1.5 text-sm font-semibold text-primary">Обо мне</p>
+        <h2 class="text-[clamp(2rem,5vw,3rem)] font-bold leading-tight tracking-[-0.03em] text-foreground">
+          Михаил — ваш частный компьютерный мастер
+        </h2>
+        <p class="mt-6 text-lg leading-8 text-muted-foreground">
+          Занимаюсь ремонтом и настройкой компьютеров и ноутбуков более 10 лет. Решаю задачи
+          любой сложности — от чистки и переустановки Windows до восстановления данных и
+          сложного аппаратного ремонта.
+        </p>
+        <p class="mt-4 leading-7 text-muted-foreground">
+          Работаю честно: сначала диагностика и согласование цены, потом — работа. На все услуги
+          выдаю чек и предоставляю гарантию.
+        </p>
+        <dl class="mt-8 grid grid-cols-3 gap-3 sm:gap-4">
+          {stats.map(({ icon: Icon, value, label }) => (
+            <div class="rounded-xl border border-border bg-card p-3 text-center shadow-card sm:p-4">
+              <Icon class="mx-auto mb-2 h-5 w-5 text-primary" aria-hidden="true" />
+              <dt class="text-xl font-bold text-foreground sm:text-2xl">{value}</dt>
+              <dd class="text-xs text-muted-foreground sm:text-sm">{label}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>

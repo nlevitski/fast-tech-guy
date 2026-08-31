@@ -1,0 +1,29 @@
+---
+import { MonitorCog, Phone, Send } from "lucide-astro";
+import { site } from "../../lib/site";
+
+const currentYear = new Date().getFullYear();
+---
+
+<footer class="border-t border-border bg-secondary/40 py-10">
+  <div class="container">
+    <div class="flex flex-col items-center justify-between gap-6 md:flex-row">
+      <a href="/" class="flex min-h-11 items-center gap-2" aria-label="Компьютерщик, на главную">
+        <span class="bg-gradient-hero flex h-9 w-9 items-center justify-center rounded-lg text-primary-foreground">
+          <MonitorCog class="h-4 w-4" aria-hidden="true" />
+        </span>
+        <span class="font-bold text-foreground">{site.name}</span>
+      </a>
+      <div class="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm text-muted-foreground">
+        <span>УНП: {site.unp}</span>
+        <a href={`tel:${site.phone}`} class="flex min-h-11 items-center gap-1.5 hover:text-primary">
+          <Phone class="h-4 w-4" aria-hidden="true" /> {site.phoneLabel}
+        </a>
+        <a href={site.telegramUrl} target="_blank" rel="noopener noreferrer" class="flex min-h-11 items-center gap-1.5 hover:text-primary">
+          <Send class="h-4 w-4" aria-hidden="true" /> {site.telegramLabel}
+        </a>
+      </div>
+    </div>
+    <div class="mt-6 text-center text-xs text-muted-foreground">© {currentYear} {site.name}. Все права защищены.</div>
+  </div>
+</footer>

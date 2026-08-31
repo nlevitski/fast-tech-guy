@@ -1,0 +1,56 @@
+---
+import { BookOpen } from "lucide-astro";
+import ArticleCard from "../../components/blog/ArticleCard.astro";
+import Footer from "../../components/layout/Footer.astro";
+import Header from "../../components/layout/Header.astro";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { getPublishedPosts } from "../../lib/blog";
+import { blogBreadcrumbJsonLd } from "../../lib/seo";
+
+const posts = await getPublishedPosts();
+const title = "Блог компьютерного мастера | Компьютерщик";
+const description = "Практические статьи о ремонте компьютеров и ноутбуков, Windows, диагностике неисправностей и уходе за техникой.";
+---
+
+<BaseLayout title={title} description={description} canonicalPath="/blog/" jsonLd={blogBreadcrumbJsonLd()}>
+  <div class="flex min-h-screen flex-col bg-background">
+    <Header />
+    <main class="flex-1">
+      <section class="bg-gradient-subtle border-b border-border py-16 sm:py-20 lg:py-24">
+        <div class="container">
+          <BookOpen class="h-9 w-9 text-primary" aria-hidden="true" />
+          <h1 class="mt-5 max-w-3xl text-[clamp(2.5rem,7vw,4.5rem)] font-bold leading-[1.05] tracking-[-0.035em] text-foreground">
+            Блог компьютерного мастера
+          </h1>
+          <p class="mt-6 max-w-2xl text-lg leading-8 text-muted-foreground">{description}</p>
+        </div>
+      </section>
+
+      <section class="py-16 lg:py-24" aria-labelledby="article-list-heading">
+        <div class="container grid gap-12 lg:grid-cols-[minmax(0,0.55fr)_minmax(0,1.45fr)] lg:gap-20">
+          <div>
+            <h2 id="article-list-heading" class="text-2xl font-bold tracking-[-0.025em] text-foreground">Все статьи</h2>
+            <p class="mt-3 max-w-sm text-muted-foreground">
+              Новые материалы появляются после проверки и публикации Markdown-файла.
+            </p>
+          </div>
+
+          {posts.length > 0 ? (
+            <div class="divide-y divide-border border-y border-border">
+              {posts.map((post) => <ArticleCard post={post} headingLevel="h2" />)}
+            </div>
+          ) : (
+            <div class="border-y border-border py-12">
+              <h2 class="text-2xl font-bold text-foreground">Пока нет опубликованных статей</h2>
+              <p class="mt-3 max-w-xl text-muted-foreground">
+                Скоро здесь появятся практические материалы о ремонте и обслуживании техники.
+              </p>
+              <a href="/#contacts" class="mt-6 inline-flex min-h-11 items-center font-bold text-primary">Задать вопрос мастеру</a>
+            </div>
+          )}
+        </div>
+      </section>
+    </main>
+    <Footer />
+  </div>
+</BaseLayout>
