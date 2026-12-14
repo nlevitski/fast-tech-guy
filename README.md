@@ -1,83 +1,76 @@
-# Компьютерщик — Astro SSR
+# Компьютерщик
 
-Astro SSR website for `компьютерщик.бел`, migrated from the neighboring Next.js project. The application uses Astro components without React and stores blog posts as local Markdown files.
+Сайт [компьютерщик.бел](https://компьютерщик.бел) на Astro. Статьи можно писать прямо в GitHub.
 
-## Requirements
+**[Создать статью](https://github.com/nlevitski/fast-tech-guy/new/main/src/content/blog)** · [Все статьи](src/content/blog) · [Фотографии](public/images/blog)
 
-- Bun 1.3.9
-- Docker and Docker Compose for container deployment
+## Как написать статью
 
-## Commands
+1. Нажмите «Создать статью» выше. Введите имя файла латинскими буквами через дефис, например `kak-vybrat-noutbuk.md`. Адрес статьи будет `/blog/kak-vybrat-noutbuk/`.
+2. Скопируйте шаблон целиком, включая обе строки `---`. Замените заголовок, описание, дату и текст. Внутри заголовка и описания используйте кавычки «ёлочки».
+3. На вкладке **Preview** проверьте оформление текста. На сайте заголовок появится автоматически.
+4. Нажмите **Commit changes**, выберите сохранение в `main` и подтвердите. После подключения Cloudflare сайт будет обновляться автоматически при каждой успешной сборке.
 
-```bash
-bun install
-bun run dev
-bun run check
-bun run build
-bun run start
+```markdown
+---
+title: "Как выбрать ноутбук"
+description: "Какие характеристики важны для учёбы, работы и игр."
+pubDate: 2026-12-14
+---
+
+Начните с того, какие задачи вы хотите решать на ноутбуке.
+
+## Экран
+
+Для работы с текстом обратите внимание на яркость экрана.
+
+## Что проверить перед покупкой
+
+- Удобно ли печатать на клавиатуре
+- Хватает ли разъёмов для ваших устройств
 ```
 
-The development and production servers listen on port `3015`. `bun run start` runs the built `@astrojs/node` standalone entry point with Bun.
+Имя автора по умолчанию — Михаил. Дата в формате ГГГГ-ММ-ДД определяет порядок статей. Даже будущая дата не задерживает публикацию. Две самые новые статьи попадают на главную.
 
-## Blog publishing workflow
+**Черновик.** Добавьте строку `draft: true` сразу под датой. Чтобы опубликовать статью, удалите эту строку и сохраните файл. Черновики скрыты на сайте, но видны всем в открытом репозитории. Загруженные фотографии тоже общедоступны.
 
-Blog posts live in `src/content/blog/`. To publish an article:
+**Правки.** Откройте [список статей](src/content/blog), выберите файл, нажмите на карандаш и сохраните изменения через **Commit changes**. Сохраняйте имя файла, чтобы ссылки продолжали работать.
 
-1. Add a `.md` file whose filename will become the URL slug, for example `kak-pochistit-noutbuk.md`.
-2. Add valid frontmatter:
+**Фотографии.** Откройте [папку фотографий](public/images/blog), выберите **Add file → Upload files**, загрузите файл и нажмите **Commit changes**. Вставьте в текст отдельной строкой, указав точное имя файла и описание изображения:
 
-   ```yaml
-   ---
-   title: "Как почистить ноутбук"
-   description: "Краткое описание для карточек и поисковых систем."
-   pubDate: 2026-08-29
-   author: "Михаил"
-   tags:
-     - Ноутбуки
-     - Обслуживание
-   draft: false
-   ---
-   ```
+```markdown
+![Кулер ноутбука до чистки](/images/blog/zabityy-pylyu-kuler.jpg)
+```
 
-3. Write the article body in Markdown. Images can be referenced from `public`, and inline HTML such as `<kbd>F1</kbd>` is supported for trusted local content.
-4. Run `bun run check` and `bun run build`.
-5. Restart or redeploy the application so the new content collection is included in the production build.
-
-The homepage automatically shows up to two latest published posts. The blog index, article routes, and sitemap exclude posts with `draft: true` or a future `pubDate`.
-
-Optional cover metadata is supported:
+Дополнительно между строками `---` можно указать автора, дату обновления, темы и обложку. Для обложки обязательно описание.
 
 ```yaml
-cover: "/images/blog/example.webp"
-coverAlt: "Описание изображения"
+author: "Михаил"
+updatedDate: 2026-12-14
+tags: ["Ноутбуки", "Обслуживание"]
+cover: "/images/blog/chistka-ohlazhdeniya-noutbuka.jpg"
+coverAlt: "Чистка системы охлаждения ноутбука"
 ```
 
-`coverAlt` is required whenever `cover` is set. Invalid frontmatter fails content synchronization and the production build with a validation error.
+## Разработка
 
-## Docker deployment
+Bun 1.4.5. Команда `bun install --frozen-lockfile` устанавливает зависимости без изменения bun.lock. Для разработки используйте `bun run dev` на порту 3015.
 
-Build and start the standalone SSR container:
+- `bun run check` проверяет типы и компоненты.
+- `bun run build` создаёт статический сайт в `dist/`.
+- `bun run deploy:check` проверяет упаковку Wrangler без публикации.
+- `bun run preview` запускает локальную проверку собранного сайта через Wrangler на порту 3015. Сначала остановите сервер разработки.
 
-```bash
-docker compose up --build -d
-```
+## Cloudflare Workers Builds
 
-The Compose file expects the external Docker network `lignin`, matching the original deployment setup. Create it once if it does not already exist:
+Подключите репозиторий к Workers Builds. Настройки для первого деплоя:
 
-```bash
-docker network create lignin
-```
+| Параметр | Значение |
+| --- | --- |
+| Worker | `fast-tech-guy` |
+| Production branch | `main` |
+| Root directory | `/` |
+| Build command | `bun run check && bun run build` |
+| Deploy command | `bunx wrangler deploy` |
 
-After adding or changing a Markdown article, rebuild the image and recreate the container:
-
-```bash
-docker compose up --build -d
-```
-
-## Routes
-
-- `/` — service landing page with the two latest article previews
-- `/blog/` — all published articles
-- `/blog/[slug]/` — full article
-- `/robots.txt` — crawler policy
-- `/sitemap.xml` — homepage, blog index, and published articles
+Wrangler публикует содержимое `dist/` согласно [wrangler.jsonc](wrangler.jsonc). Для сборки сайта переменные окружения не нужны. Проверьте главную, блог, отдельную статью, /sitemap.xml, /robots.txt и ошибку 404 на адресе workers.dev. Затем подключите домен в настройках Worker через **Settings → Domains & Routes → Add → Custom Domain**.

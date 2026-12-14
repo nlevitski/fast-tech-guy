@@ -1,13 +1,9 @@
-import node from "@astrojs/node";
 import tailwindcss from "@tailwindcss/vite";
 import { defineConfig } from "astro/config";
 
 export default defineConfig({
   site: "https://компьютерщик.бел",
-  output: "server",
-  adapter: node({
-    mode: "standalone",
-  }),
+  output: "static",
   vite: {
     plugins: [tailwindcss()],
   },

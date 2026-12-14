@@ -1,25 +1,11 @@
-import { getCollection, getEntry, type CollectionEntry } from "astro:content";
+import { getCollection, type CollectionEntry } from "astro:content";
 
 export type BlogPost = CollectionEntry<"blog">;
 
-export function isPostPublished(post: BlogPost, now = new Date()) {
-  return !post.data.draft && post.data.pubDate.getTime() <= now.getTime();
-}
-
-export async function getPublishedPosts(now = new Date()) {
-  const posts = await getCollection("blog", (post) => isPostPublished(post, now));
+export async function getPublishedPosts() {
+  const posts = await getCollection("blog", (post) => !post.data.draft);
 
   return posts.sort((left, right) => right.data.pubDate.getTime() - left.data.pubDate.getTime());
-}
-
-export async function getPublishedPost(slug: string, now = new Date()) {
-  const post = await getEntry("blog", slug);
-
-  if (!post || !isPostPublished(post, now)) {
-    return undefined;
-  }
-
-  return post;
 }
 
 export function getPostPath(post: BlogPost) {
