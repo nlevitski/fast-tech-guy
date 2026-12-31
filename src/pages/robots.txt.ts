@@ -2,7 +2,7 @@ import type { APIRoute } from "astro";
 import { site } from "../lib/site";
 
 export const GET: APIRoute = () => {
-  const body = [`User-agent: *`, `Allow: /`, `Sitemap: ${site.url}/sitemap.xml`, ``].join("\n");
+  const body = [`User-agent: *`, `Allow: /`, `Sitemap: ${new URL("/sitemap.xml", site.url)}`, ``].join("\n");
 
   return new Response(body, {
     headers: {
